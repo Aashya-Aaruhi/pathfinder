@@ -1,6 +1,5 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 
 const questions = [
   { section: "Problem Solving", text: "When you face a difficult problem, what excites you most?", options: [
@@ -127,7 +126,6 @@ const questions = [
 
 function Assessment() {
   const navigate = useNavigate();
-  const { saveResult } = useAuth();
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState({});
   const progress = ((currentQ + 1) / questions.length) * 100;
@@ -135,36 +133,25 @@ function Assessment() {
 
   const selectOption = (i) => setAnswers((prev) => ({ ...prev, [currentQ]: i }));
 
-const handleNext = () => {
-  if (answers[currentQ] === undefined) {
-    alert("Please select an option first!");
-    return;
-  }
-
-  if (currentQ < questions.length - 1) {
-    setCurrentQ(currentQ + 1);
-  } else {
-    const scores = { dsa: 0, web: 0, ai: 0, analytics: 0 };
-
-    Object.entries(answers).forEach(([qi, oi]) => {
-      const s = questions[qi].options[oi].scores;
-
-      scores.dsa += s.dsa;
-      scores.web += s.web;
-      scores.ai += s.ai;
-      scores.analytics += s.analytics;
-    });
-
-    const topField = Object.entries(scores)
-      .sort((a, b) => b[1] - a[1])[0][0];
-
-    saveResult(scores, topField);
-
-    navigate("/result", {
-      state: { scores },
-    });
-  }
-};
+  const handleNext = () => {
+    if (answers[currentQ] === undefined) {
+      alert("Please select an option first!");
+      return;
+    }
+    if (currentQ < questions.length - 1) {
+      setCurrentQ(currentQ + 1);
+    } else {
+      const scores = { dsa: 0, web: 0, ai: 0, analytics: 0 };
+      Object.entries(answers).forEach(([qi, oi]) => {
+        const s = questions[qi].options[oi].scores;
+        scores.dsa += s.dsa;
+        scores.web += s.web;
+        scores.ai += s.ai;
+        scores.analytics += s.analytics;
+      });
+      navigate("/result", { state: { scores } });
+    }
+  };
 
   const handlePrev = () => { if (currentQ > 0) setCurrentQ(currentQ - 1); };
 
@@ -188,15 +175,12 @@ const handleNext = () => {
             </button>
           ))}
         </div>
-  <div className="assessment-buttons">
-  <button onClick={handlePrev} disabled={currentQ === 0}>
-    Previous
-  </button>
-
-  <button onClick={handleNext}>
-    {currentQ === questions.length - 1 ? "See Results" : "Next"}
-  </button>
-</div>
+        <div className="assessment-buttons">
+          <button onClick={handlePrev} disabled={currentQ === 0}>Previous</button>
+          <button onClick={handleNext}>
+            {currentQ === questions.length - 1 ? "See Results" : "Next"}
+          </button>
+        </div>
       </div>
     </div>
   );
