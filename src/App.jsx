@@ -1,17 +1,12 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { useAuth } from "./context/AuthContext";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Assessment from "./pages/Assessment";
 import Result from "./pages/Result";
+import Career from "./pages/Career";
 import Roadmap from "./pages/Roadmap";
 import Tracking from "./pages/Tracking";
 import "./App.css";
-
-function ProtectedRoute({ children }) {
-  const { user } = useAuth();
-  return user ? children : <Navigate to="/login" replace />;
-}
 
 function App() {
   return (
@@ -19,10 +14,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/assessment" element={<ProtectedRoute><Assessment /></ProtectedRoute>} />
-        <Route path="/result" element={<ProtectedRoute><Result /></ProtectedRoute>} />
-        <Route path="/roadmap" element={<ProtectedRoute><Roadmap /></ProtectedRoute>} />
-        <Route path="/tracking" element={<ProtectedRoute><Tracking /></ProtectedRoute>} />
+        <Route path="/assessment" element={<Assessment />} />
+        <Route path="/result" element={<Result />} />
+        <Route path="/career" element={<Career />} />
+        <Route path="/roadmap" element={<Roadmap />} />
+        <Route path="/tracking" element={<Tracking />} />
       </Routes>
     </BrowserRouter>
   );

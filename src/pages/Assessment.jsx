@@ -149,6 +149,8 @@ function Assessment() {
         scores.ai += s.ai;
         scores.analytics += s.analytics;
       });
+      const topField = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      localStorage.setItem("pf_result", JSON.stringify({ scores, topField }));
       navigate("/result", { state: { scores } });
     }
   };
